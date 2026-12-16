@@ -136,7 +136,7 @@ var steps = []regenStep{
 	},
 	{
 		dir:      "external-types",
-		preserve: []string{"models/my_type.go"},
+		preserve: []string{"fred/my_type.go", "models/my_type.go"},
 		clean:    []string{"cmd", "models", "restapi"},
 		mkdirs:   []string{"models"},
 		commands: [][]string{

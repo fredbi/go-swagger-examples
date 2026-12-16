@@ -46,7 +46,7 @@ func TestStreamingUploadReachesHandlerBeforeRequestBodyCompletes(t *testing.T) {
 		secondChunk = "second"
 	)
 
-	swaggerSpec, err := loads.Embedded(SwaggerJSON, FlatSwaggerJSON)
+	swaggerSpec, err := loads.Analyzed(SwaggerJSON, "")
 	require.NoError(t, err)
 
 	handlerRead := make(chan streamingHandlerProgress, 1)

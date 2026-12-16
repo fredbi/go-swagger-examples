@@ -10,7 +10,6 @@ import (
 	"github.com/go-openapi/strfmt"
 	"github.com/go-openapi/swag/jsonutils"
 	"github.com/go-openapi/swag/typeutils"
-	"github.com/go-openapi/validate"
 )
 
 // ObjectWithNoValidate A reference to the NoValidateExternal external type.
@@ -20,23 +19,15 @@ import (
 // swagger:model ObjectWithNoValidate
 type ObjectWithNoValidate struct {
 
-	// my mandatory request
-	// Required: true
-	MyMandatoryRequest *httpext.Request `json:"myMandatoryRequest"`
-
-	// my request
-	MyRequest httpext.Request `json:"myRequest,omitempty"`
+	// request
+	Request httpext.Request `json:"request,omitempty"`
 }
 
 // Validate validates this object with no validate
 func (m *ObjectWithNoValidate) Validate(formats strfmt.Registry) error {
 	var res []error
 
-	if err := m.validateMyMandatoryRequest(formats); err != nil {
-		res = append(res, err)
-	}
-
-	if err := m.validateMyRequest(formats); err != nil {
+	if err := m.validateRequest(formats); err != nil {
 		res = append(res, err)
 	}
 
@@ -46,17 +37,8 @@ func (m *ObjectWithNoValidate) Validate(formats strfmt.Registry) error {
 	return nil
 }
 
-func (m *ObjectWithNoValidate) validateMyMandatoryRequest(formats strfmt.Registry) error {
-
-	if err := validate.Required("myMandatoryRequest", "body", m.MyMandatoryRequest); err != nil {
-		return err
-	}
-
-	return nil
-}
-
-func (m *ObjectWithNoValidate) validateMyRequest(formats strfmt.Registry) error {
-	if typeutils.IsZero(m.MyRequest) { // not required
+func (m *ObjectWithNoValidate) validateRequest(formats strfmt.Registry) error {
+	if typeutils.IsZero(m.Request) { // not required
 		return nil
 	}
 
