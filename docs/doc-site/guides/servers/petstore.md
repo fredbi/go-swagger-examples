@@ -38,7 +38,7 @@ Petstore mixes an api-key header with an OAuth2 flow. The generator emits a
 distinct authenticator hook for each — note the OAuth2 hook receives the required
 `scopes` so you can authorize per operation:
 
-{{< code file="generated/restapi/configure_petstore.go" lang="go" lines="47-58" >}}
+{{< code file="generated/restapi/configure_petstore.go" lang="go" lines="56-83" >}}
 
 See the [OAuth2 guide](../../authentication/oauth2-access-code/) for a fully
 implemented flow.

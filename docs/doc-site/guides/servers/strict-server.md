@@ -34,7 +34,7 @@ Compare with the [default todo-list server](../todo-list/), where the handler
 returns `middleware.Responder`. Here the return type is the operation-specific
 `todos.AddOneResponder`:
 
-{{< code file="todo-list-strict/restapi/configure_simple_to_do_list_api.go" lang="go" lines="56-61" >}}
+{{< code file="todo-list-strict/restapi/configure_simple_to_do_list_api.go" lang="go" lines="72-77" >}}
 
 The scaffold returns `NotImplemented` from every handler. You replace the body with
 real logic, returning one of the operation's typed responders.
